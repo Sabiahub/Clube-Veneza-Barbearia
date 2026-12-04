@@ -8,9 +8,9 @@ export const plans: Plan[] = [
   // Planos - Sul, Center, Avenida
   {
     id: 'black',
-    name: 'BLACK - Cabelo, Barba e Sobrancelha - ILIMITADO',
+    name: 'BLACK - Cabelo e Barba - ILIMITADO',
     price: 239.90,
-    description: 'Corte + Barba + Sobrancelha + Raspado máquina. O pacote mais completo para o seu visual.',
+    description: 'Corte + Barba + Raspado máquina. O pacote mais completo para o seu visual.',
     features: [
       'ILIMITADO',
       'Desconto em Produtos',
@@ -22,9 +22,9 @@ export const plans: Plan[] = [
   },
   {
     id: 'premium',
-    name: 'PREMIUM - Corte de Cabelo + Sobrancelha - ILIMITADO',
+    name: 'PREMIUM - Corte de Cabelo - ILIMITADO',
     price: 129.90,
-    description: 'Corte e sobrancelha sem limites para um rosto sempre bem alinhado.',
+    description: 'Corte de cabelo sem limites para um visual sempre bem alinhado.',
     features: [
       'ILIMITADO',
       'Desconto em Produtos',
@@ -63,9 +63,9 @@ export const plans: Plan[] = [
   },
   {
     id: 'duo',
-    name: 'Plano DUO - Corte de Cabelo + Sobrancelha - (2 pessoas)',
+    name: 'Plano DUO - Corte de Cabelo - (2 pessoas)',
     price: 249.90,
-    description: 'Corte + Sobrancelha para você e mais uma pessoa do seu círculo.',
+    description: 'Corte de cabelo para você e mais uma pessoa do seu círculo.',
     features: [
       '2 Pessoas',
       'Desconto em Produtos',
@@ -148,7 +148,7 @@ export const plans: Plan[] = [
     id: 'bv-vip',
     name: 'VIP - COMBO - HORÁRIO FIXO (SOMENTE UNIDADE BELA VISTA)',
     price: 250.00,
-    description: 'Corte + Barba + Sobrancelha com seu horário já cravado na agenda.',
+    description: 'Corte + Barba com seu horário já cravado na agenda.',
     features: [
       'Horário Fixo',
       'Desconto em Produtos',
@@ -340,7 +340,7 @@ export const professionals: Professional[] = [
   // Center
   { name: 'Vini', description: '', imageUrl: '/VINI.webp', locationId: 'loc-center' },
   { name: 'Hasus', description: '', imageUrl: '/HASUS.webp', locationId: 'loc-center' },
-  { name: 'Caio', description: '', imageUrl: '/CAIO.webp', locationId: 'loc-center' },
+  { name: 'Cassiano', description: '', imageUrl: '/CASSIANO.png', locationId: 'loc-center' },
   // Sul
   { name: 'Gabriel', description: '', imageUrl: '/GUSTAVO.webp', locationId: 'loc-sul' },
   { name: 'Enzo', description: '', imageUrl: '/ENZO.webp', locationId: 'loc-sul' },
