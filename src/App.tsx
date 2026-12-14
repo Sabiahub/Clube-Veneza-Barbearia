@@ -744,7 +744,7 @@ export default function App() {
                       className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-700/50 hover:border-zinc-300/50 text-xs font-semibold text-zinc-300 hover:text-white transition-all"
                     >
                       <MessageCircle className="w-4 h-4 text-green-500 shrink-0" />
-                      <span>{franchise.whatsappDisplay}</span>
+                      <span>Falar no WhatsApp</span>
                     </a>
                   </div>
                 </div>
