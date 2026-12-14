@@ -2,9 +2,10 @@ import { useState, useRef, useCallback, useEffect } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MapPin, CheckCircle2, ChevronRight, ArrowLeft, Instagram, ChevronLeft, Calendar, MessageCircle, Menu, X, Zap, Sparkles } from 'lucide-react';
 import useEmblaCarousel from 'embla-carousel-react';
-import { locations, plans, servicesList, professionals } from './data';
+import { locations, plans, servicesList, professionals, franchises } from './data';
 import type { Location, Plan } from './types';
 import { Testimonials } from './Testimonials';
+import { Footer } from './Footer';
 
 interface UnitSelectorProps {
   selectedId: string | undefined;
@@ -672,7 +673,6 @@ export default function App() {
             </div>
           </div>
           <div className="order-1 md:order-2">
-            <span className="text-zinc-500 font-serif text-xl mb-4 block">Expansão</span>
             <h2 className="font-adam text-3xl md:text-5xl font-bold text-white mb-6">Seja um <span className="text-zinc-300">Franqueado</span></h2>
             <p className="text-zinc-400 mb-8">
               Faça parte da rede de barbearias que mais cresce na região. Leve o modelo inovador de assinaturas para a sua cidade com suporte completo e modelo de negócios validado.
@@ -690,6 +690,66 @@ export default function App() {
             <a href="https://venezabarbearia.com.br/?fbclid=PAVERFWASo_UNleHRuA2FlbQIxMQBzcnRjBmFwcF9pZA8xMjQwMjQ1NzQyODc0MTQAAadh5u_rZzFmuzH-UDmRCCxw7STQVueFJzQXCGyfB2oRLCsgxFlzJfVJztpPag_aem_8EgnOcEcZLMb3-ivkdBfsg" target="_blank" rel="noopener noreferrer" className="inline-flex bg-zinc-900/60 hover:bg-zinc-800/80 backdrop-blur-md border border-zinc-700/50 hover:border-zinc-300/50 text-zinc-200 hover:text-zinc-100 font-bold py-3 px-8 rounded-full transition-all duration-300 uppercase tracking-wide text-sm items-center gap-2 shadow-md">
               Saiba Mais <ChevronRight className="w-4 h-4" />
             </a>
+          </div>
+        </div>
+
+        <div className="max-w-7xl mx-auto px-6 relative z-10 mt-20 pt-16 border-t border-zinc-800/50">
+          <div className="text-center mb-12">
+            <span className="text-zinc-500 font-serif text-lg mb-2 block">Unidades Franqueadas</span>
+            <h3 className="font-adam text-2xl md:text-4xl font-bold text-white">Conheça nossas franquias</h3>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+            {franchises.map((franchise) => (
+              <div
+                key={franchise.id}
+                className="group bg-zinc-900/60 border border-zinc-800/80 rounded-2xl overflow-hidden hover:border-zinc-300/40 transition-all duration-300 flex flex-col shadow-xl"
+              >
+                <div className="aspect-[16/10] w-full overflow-hidden relative">
+                  <img
+                    src={franchise.imageUrl}
+                    alt={franchise.name}
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/90 via-zinc-950/20 to-transparent" />
+                </div>
+
+                <div className="p-6 flex flex-col flex-grow">
+                  <div className="flex items-center justify-between gap-3 mb-3">
+                    <h4 className="font-serif text-xl sm:text-2xl font-bold text-white">{franchise.name}</h4>
+                    <span className="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-zinc-800 text-zinc-300 border border-zinc-700 shrink-0">
+                      Franquia
+                    </span>
+                  </div>
+
+                  <p className="text-zinc-400 text-sm flex items-start gap-2 mb-6 flex-grow">
+                    <MapPin className="w-4 h-4 mt-0.5 shrink-0 text-zinc-400" />
+                    <span>{franchise.address}</span>
+                  </p>
+
+                  <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-zinc-800/60">
+                    <a
+                      href={franchise.instagramUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-700/50 hover:border-zinc-300/50 text-xs font-semibold text-zinc-300 hover:text-white transition-all"
+                    >
+                      <Instagram className="w-4 h-4 shrink-0" />
+                      <span>@{franchise.instagramHandle}</span>
+                    </a>
+                    <a
+                      href={franchise.whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-zinc-900/80 hover:bg-zinc-800 border border-zinc-700/50 hover:border-zinc-300/50 text-xs font-semibold text-zinc-300 hover:text-white transition-all"
+                    >
+                      <MessageCircle className="w-4 h-4 text-green-500 shrink-0" />
+                      <span>{franchise.whatsappDisplay}</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -763,78 +823,7 @@ export default function App() {
       <Testimonials />
 
       {/* FOOTER */}
-      <footer className="py-16 border-t border-zinc-800/50 bg-zinc-950 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12 items-start text-center md:text-left">
-            {/* Brand & Instagram */}
-            <div className="flex flex-col items-center md:items-start md:col-span-2 lg:col-span-1">
-              <div className="mb-4">
-                <img src="/logo-white.svg" alt="Veneza Barbearia" className="h-32 sm:h-40 w-auto opacity-90 hover:opacity-100 transition-opacity duration-300" />
-              </div>
-              <a href="https://www.instagram.com/veneza.barbearia/" target="_blank" rel="noopener noreferrer" className="p-3 bg-zinc-900 border border-zinc-800 rounded-full text-zinc-400 hover:text-zinc-300 hover:border-zinc-300/50 transition-all hover:-translate-y-1 mb-6 md:mb-0">
-                <Instagram className="w-5 h-5" />
-              </a>
-            </div>
-            
-            {/* Unidade Sul */}
-            <div className="flex flex-col items-center md:items-start text-center md:text-left">
-              <h4 className="text-white font-bold mb-3 text-xs uppercase tracking-wider border-b border-zinc-800/80 pb-1 w-full">Unidade Sul</h4>
-              <p className="text-zinc-400 text-xs leading-relaxed space-y-1">
-                <span className="block text-zinc-300 font-medium">Veneza Barbearia – Unidade Sul</span>
-                <span className="block">Av. Nereu Ramos, 1271D</span>
-                <span className="block">Sala 03, Bairro Palmital</span>
-                <span className="block">Chapecó/SC</span>
-                <span className="block text-zinc-500 italic mt-1.5">Agendamento Online</span>
-                <span className="block text-zinc-300 font-semibold mt-1">Whats: (49) 99927-7782</span>
-              </p>
-            </div>
-
-            {/* Unidade Center */}
-            <div className="flex flex-col items-center md:items-start text-center md:text-left">
-              <h4 className="text-white font-bold mb-3 text-xs uppercase tracking-wider border-b border-zinc-800/80 pb-1 w-full">Unidade Center</h4>
-              <p className="text-zinc-400 text-xs leading-relaxed space-y-1">
-                <span className="block text-zinc-300 font-medium">Veneza Barbearia – Unidade Center</span>
-                <span className="block">Rua Rui Barbosa, 441E</span>
-                <span className="block">Centro (dentro do Celeiro Center)</span>
-                <span className="block">Chapecó/SC</span>
-                <span className="block text-zinc-500 italic mt-1.5">Agendamento Online / Barber Club</span>
-                <span className="block text-zinc-300 font-semibold mt-1">Whats: (49) 99927-7782</span>
-              </p>
-            </div>
-
-            {/* Unidade Avenida */}
-            <div className="flex flex-col items-center md:items-start text-center md:text-left">
-              <h4 className="text-white font-bold mb-3 text-xs uppercase tracking-wider border-b border-zinc-800/80 pb-1 w-full">Unidade Avenida</h4>
-              <p className="text-zinc-400 text-xs leading-relaxed space-y-1">
-                <span className="block text-zinc-300 font-medium">Veneza Barbearia – Unidade Avenida</span>
-                <span className="block">Av. Getúlio Dorneles Vargas, 3430</span>
-                <span className="block">Centro, Chapecó/SC</span>
-                <span className="block text-zinc-500 mt-1.5">Seg, Qua e Qui: 9h às 21h</span>
-                <span className="block text-zinc-500">Ter: 9h às 11h30, 14h às 21h</span>
-                <span className="block text-zinc-500">Sáb: 9h às 18h (Dom: fechado)</span>
-                <span className="block text-zinc-300 font-semibold mt-1">Whats: (49) 99927-7782</span>
-              </p>
-            </div>
-
-            {/* Unidade Bela Vista */}
-            <div className="flex flex-col items-center md:items-start text-center md:text-left">
-              <h4 className="text-white font-bold mb-3 text-xs uppercase tracking-wider border-b border-zinc-800/80 pb-1 w-full">Unidade Bela Vista</h4>
-              <p className="text-zinc-400 text-xs leading-relaxed space-y-1">
-                <span className="block text-zinc-300 font-medium">Veneza Barbearia – Unidade Bela Vista</span>
-                <span className="block">Travessa Assis Chateaubriand, 21</span>
-                <span className="block">Bairro Bela Vista</span>
-                <span className="block">Chapecó/SC</span>
-                <span className="block text-zinc-300 font-semibold mt-2.5">Whats: (49) 99927-7782</span>
-              </p>
-            </div>
-          </div>
-          
-          <div className="pt-8 border-t border-zinc-800/50 text-center text-zinc-500 text-sm flex flex-col md:flex-row justify-between items-center gap-4">
-            <p>© {new Date().getFullYear()} Veneza Barbearia. Todos os direitos reservados.</p>
-            <p>Chapecó - SC</p>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

@@ -32,6 +32,18 @@ export interface Service {
   icon: any; // Lucide icon component
 }
 
+export interface Franchise {
+  id: string;
+  name: string;
+  address: string;
+  addressLines: string[];
+  instagramHandle: string;
+  instagramUrl: string;
+  whatsappDisplay: string;
+  whatsappUrl: string;
+  imageUrl: string;
+}
+
 declare global {
   namespace JSX {
     interface IntrinsicElements {

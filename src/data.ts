@@ -1,4 +1,4 @@
-import { Location, Plan, Professional, Service } from './types';
+import { Location, Plan, Professional, Service, Franchise } from './types';
 import { Scissors, Zap, Sparkles, Droplets, Paintbrush, PlusSquare, Smile, SprayCan, Sun, Wind } from 'lucide-react';
 
 
@@ -105,9 +105,9 @@ export const plans: Plan[] = [
   },
   {
     id: 'basic-terca',
-    name: 'Basic - Terça Club',
+    name: 'Terça Club',
     price: 99.90,
-    description: 'Corte de cabelo somente na terça-feira.',
+    description: 'CORTE ILIMITADO TODAS AS TERÇAS-FEIRAS',
     features: [
       'Corte Terça-Feira',
       'Sem taxa de adesão',
@@ -133,7 +133,7 @@ export const plans: Plan[] = [
     id: 'smart-2x',
     name: 'Smart',
     price: 199.90,
-    description: 'Cabelo e barba 2x por mês.',
+    description: '2 CORTES E DUAS BARBAS',
     features: [
       '2 Cortes e 2 Barbas/mês',
       'Sem taxa de adesão',
@@ -336,7 +336,6 @@ export const professionals: Professional[] = [
   // Bela Vista
   { name: 'Alexandre', description: '', imageUrl: '/ALEXANDRE.webp', locationId: 'loc-belavista' },
   { name: 'Diego', description: '', imageUrl: '/DIEGO.webp', locationId: 'loc-belavista' },
-  { name: 'James', description: '', imageUrl: '/JAMES.png', locationId: 'loc-belavista' },
   // Center
   { name: 'Vini', description: '', imageUrl: '/VINI.webp', locationId: 'loc-center' },
   { name: 'Hasus', description: '', imageUrl: '/HASUS.webp', locationId: 'loc-center' },
@@ -345,4 +344,37 @@ export const professionals: Professional[] = [
   { name: 'Gabriel', description: '', imageUrl: '/GUSTAVO.webp', locationId: 'loc-sul' },
   { name: 'Enzo', description: '', imageUrl: '/ENZO.webp', locationId: 'loc-sul' },
   { name: 'Leonardo', description: '', imageUrl: '/LEONARDO.webp', locationId: 'loc-sul' }
+];
+
+export const franchises: Franchise[] = [
+  {
+    id: 'franquia-jardim-america',
+    name: 'Unidade Jardim América',
+    address: 'Av. São Pedro, 2199 - Jardim América, dentro do Supermercado Brasão Jardim América',
+    addressLines: [
+      'Av. São Pedro, 2199 - Jardim América',
+      'Dentro do Supermercado Brasão Jardim América',
+      'Chapecó/SC',
+    ],
+    instagramHandle: 'venezabarbearia.jardimamerica',
+    instagramUrl: 'https://www.instagram.com/venezabarbearia.jardimamerica/',
+    whatsappDisplay: '(49) 93380-6083',
+    whatsappUrl: 'https://wa.me/5549933806083',
+    imageUrl: '/franquia.jardim.america.webp',
+  },
+  {
+    id: 'franquia-palmital',
+    name: 'Unidade Palmital',
+    address: 'Av. Irineu Bornhausen, 900 E - Palmital. Ao lado da Lojas Nazari',
+    addressLines: [
+      'Av. Irineu Bornhausen, 900 E - Palmital',
+      'Ao lado da Lojas Nazari',
+      'Chapecó/SC',
+    ],
+    instagramHandle: 'venezabarbearia.palmital',
+    instagramUrl: 'https://www.instagram.com/venezabarbearia.palmital/',
+    whatsappDisplay: '(49) 93381-2017',
+    whatsappUrl: 'https://wa.me/5549933812017',
+    imageUrl: '/franquia.palmital.webp',
+  },
 ];
