@@ -118,7 +118,7 @@ export const plans: Plan[] = [
   },
   {
     id: 'combo-one',
-    name: 'Combo One',
+    name: 'Combo One - 1 Corte e 1 Barba/mês',
     price: 109.90,
     description: 'Um corte e uma barba por mês',
     features: [
