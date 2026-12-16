@@ -105,7 +105,7 @@ export const plans: Plan[] = [
   },
   {
     id: 'basic-terca',
-    name: 'Terça Club',
+    name: 'TERÇA CLUB - CORTE ILIMITADO TODAS AS TERÇAS-FEIRAS',
     price: 99.90,
     description: 'CORTE ILIMITADO TODAS AS TERÇAS-FEIRAS',
     features: [
@@ -120,7 +120,7 @@ export const plans: Plan[] = [
     id: 'combo-one',
     name: 'Combo One',
     price: 109.90,
-    description: 'Corte e barba 1x no mês.',
+    description: 'Um corte e uma barba por mês',
     features: [
       '1 Corte + 1 Barba/mês',
       'Sem taxa de adesão',
@@ -131,7 +131,7 @@ export const plans: Plan[] = [
   },
   {
     id: 'smart-2x',
-    name: 'Smart',
+    name: 'SMART - 2 CORTES E 2 BARBAS',
     price: 199.90,
     description: '2 CORTES E DUAS BARBAS',
     features: [

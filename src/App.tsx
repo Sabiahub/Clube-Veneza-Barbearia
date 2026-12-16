@@ -696,7 +696,7 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-6 relative z-10 mt-20 pt-16 border-t border-zinc-800/50">
           <div className="text-center mb-12">
             <span className="text-zinc-500 font-serif text-lg mb-2 block">Unidades Franqueadas</span>
-            <h3 className="font-adam text-2xl md:text-4xl font-bold text-white">Conheça nossas franquias</h3>
+            <h3 className="font-serif text-2xl md:text-4xl font-bold text-white">Conheça nossas franquias</h3>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
